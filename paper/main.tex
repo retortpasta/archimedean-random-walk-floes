@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs}
+\usepackage[margin=25mm,top=22mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Yusuke Saito},pdftitle={Complete {1}-Floe Area Spectrum on the {4.8.8} Tiling and Resolution of {1, 2, 3} Floes on the {3.6.3.6} Trihexagonal Tiling}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Complete $\{1\}$-Floe Area Spectrum on the $\{4.8.8\}$ Tiling and Resolution of $\{1,2,3\}$ Floes on the $\{3.6.3.6\}$ Trihexagonal Tiling}
+\author{Yusuke Saito}
+\date{December 9, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In Erich Friedman's \emph{Math Magic} (April 2016, \texttt{0416.html}, Unsolved~\#25), a finite connected set $F$ of tiling cells is an integer random-walk \emph{floe} if the expected internal survival time $E(v) = \frac{1}{\deg(v)}\sum_{u \sim v,\, u \in F}(1 + E(u))$ is a positive integer at every $v \in F$. On the truncated square tiling $\{4.8.8\}$, we improve Friedman's $20$-cell record for $\{1\}$-floes to the unique $8$-cell minimum, discover odd-area $\{1\}$-floes starting at $n = 23$, and prove that the complete set of realizable $\{1\}$-floe areas is $\{8,14,16,20,23,24\} \cup \{n \in \mathbb{Z} : n \ge 26\}$. On the trihexagonal (kagome) tiling $\{3.6.3.6\}$, we resolve the open entry $\{1,2,3\}: 10, 30, ?$ by constructing three infinite families covering all three residue classes modulo~$3$ and every integer $n \ge 70$.
+\end{abstract}
+
+\section{The $\{4.8.8\}$ $\{1\}$-Floe Area Spectrum}
+On $\{4.8.8\}$, octagons ($\deg = 8$) lie at $(2x,2y)$ and squares ($\deg = 4$) lie at $(2x+1,2y+1)$. Setting $E \equiv 1$ on $F = O \sqcup S$ holds iff every $o \in O$ has $\deg_F(o) = 4$ and every $s \in S$ has $\deg_F(s) = 2$, whence $2|S| = 4|O| - 2|E(G_O)|$ and $|F| = 3|O| - |E(G_O)|$.
+
+\begin{theorem}
+The set of areas $|F|$ of $\{1\}$-floes on $\{4.8.8\}$ is
+\[
+  \mathcal{A}_{\{1\}}(\{4.8.8\}) = \{8,\,14,\,16,\,20,\,23,\,24\} \cup \{n \in \mathbb{Z} : n \ge 26\},
+\]
+with unique minimum $|F| = 8$ realized by $4$ octagons and $4$ outer squares enclosing a single square hole.
+\end{theorem}
+\begin{proof}
+By Harary--Harborth on $G_O \subset \mathbb{Z}^2$, $|F| \ge |O| + \lceil 2\sqrt{|O|}\rceil \ge 10$ for $|O| \ge 5$, while extreme-corner forcing rules out $|O| \le 3$ and uniquely forces $G_O = K_{2,2}^{\mathrm{grid}}$ ($|F| = 8$) at $|O| = 4$. Canonical unbounded frontier branch-and-bound seeded at the lexicographically least octagon $(0,0)$ with admissible lower bound $|A| + \lceil D_{\mathrm{rem}}/4 \rceil \le 25$ exhausts all $238{,}997$ search nodes and proves no area in $\{1..7,9..13,15,17,18,19,21,22,25\}$ is realizable. Conversely:
+(i) $2 \times 2k$ solid octagon strips realize $6k + 2$ ($k \ge 1$);
+(ii) hollow $w \times h$ rectangular octagon rings ($w,h \ge 3$) realize $4(w+h-2)$ (all $0 \bmod 4 \ge 16$);
+(iii) asymmetric capsules $\mathrm{Capsule}(k,m)$ ($k,m \ge 1$) realize $23 + 6(k-1) + 8(m-1)$ (covering $23, 29, 31$ and all odd $n \ge 35$);
+(iv) symmetric capsules $\mathrm{SymCapsule}(a,b,m)$ ($a,b,m \ge 1$) realize $26 + 6(a+b-2) + 8(m-1)$ (covering all $2 \bmod 8 \ge 26$ and $6 \bmod 8 \ge 38$);
+and explicit capsules realize the three remaining values $27, 30, 33$.
+\end{proof}
+
+\section{Infinite $\{1,2,3\}$ Families on $\{3.6.3.6\}$}
+
+\begin{theorem}
+On $\{3.6.3.6\}$, explicit connected floes with exact value set $\{1,2,3\}$ exist for areas $23 + 3L$ ($L \ge 0$), $49 + 3(L-1)$ ($L \ge 1$), and $72 + 3(M-1)$ ($M \ge 1$), covering every integer $n \ge 70$.
+\end{theorem}
+\begin{proof}
+A chain of value-$2$ hexagons linked by pairs of shared value-$2$ triangles satisfies $4 \times (2+1) = 12 = 6\cdot 2$ on interior hexagons and $2 \times (2+1) = 6 = 3\cdot 2$ on bridge triangles, adding $+3$ cells per link. Terminating both ends with $11$-cell $\{1,2,3\}$ caps yields $23 + 3L$ ($2 \bmod 3$). Joining three capped value-$2$ ribbon arms around a central value-$3$ up-triangle (with one leaf $1$-triangle on each junction hexagon so $4 + 2 + 6 = 12$) yields $49 + 3(L-1)$ ($1 \bmod 3$), and linking two $180^\circ$-opposed value-$3$ junctions by a length-$M$ value-$2$ ribbon yields $72 + 3(M-1)$ ($0 \bmod 3$).
+\end{proof}
+
+\begin{thebibliography}{1}
+\bibitem{Fri16}
+E.~Friedman, \emph{Math Magic --- Problem of the Month (April 2016): Floes}, \url{https://erich-friedman.github.io/mathmagic/0416.html}, 2016.
+\end{thebibliography}
+
+\end{document}

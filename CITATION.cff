@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite this unrefereed research note using the metadata below."
+title: "Complete {1}-Floe Area Spectrum on the {4.8.8} Tiling and Resolution of {1, 2, 3} Floes on the {3.6.3.6} Trihexagonal Tiling"
+type: software
+authors:
+  - family-names: Saito
+    given-names: Yusuke
+date-released: 2026-12-09
+repository-code: "https://github.com/retortpasta/archimedean-random-walk-floes"
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: Saito
+      given-names: Yusuke
+  title: "Complete {1}-Floe Area Spectrum on the {4.8.8} Tiling and Resolution of {1, 2, 3} Floes on the {3.6.3.6} Trihexagonal Tiling"
+  year: 2026
+  month: 12
+  url: "https://github.com/retortpasta/archimedean-random-walk-floes/blob/main/paper/main.pdf"
